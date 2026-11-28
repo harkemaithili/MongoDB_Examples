@@ -1,0 +1,126 @@
+ 
+Q1. Create a database named college.
+    Ans:
+	use college
+
+Q2. Create a collection named students.
+    Ans:
+	db.createCollection("students")
+
+Q3. Display all collections in the current database.
+    Ans: show collections
+
+Q4. Insert one student record into the students collection.
+    Ans: 
+    	db.students.insertOne({
+    	name: "Rahul",
+    	age: 21,
+    	gender: "Male",
+    	course: "MCA",
+    	department: "Computer",
+    	city: "Pune",
+    	marks: 80,
+    	fees: 45000,
+    	isActive: true
+	})
+
+Q5. Insert five student records at once.
+     Ans: 
+	db.students.insertMany([
+    	  {name: "Amit", age: 22, gender: "Male", course: "MCA", department:
+"Computer", city: "Pune", marks: 78, fees: 45000, isActive: true},
+    	  {name: "Priya", age: 21, gender: "Female", course: "MCA", department: "IT", city: "Mumbai", marks: 88, fees: 48000, isActive: true},
+    	  {name: "Rohit", age: 20, gender: "Male", course: "MCA", department: "Computer", city: "Nashik", marks: 65, fees: 40000, isActive: false},
+    	  {name: "Sneha", age: 22, gender: "Female", course: "MCA", department: "IT", city: "Pune", marks: 92, fees: 49000, isActive: true},
+   	  {name: "Neha", age: 21, gender: "Female", course: "MCA", department: "Computer", city: "Nagpur", marks: 75, fees: 42000, isActive: true}
+	])
+
+Q6. Display all student records.
+    Ans:
+	db.students.find()
+
+Q7. Display only the first five student records.
+    Ans:
+	db.students.find().limit(5)
+
+Q8. Display students whose age is greater than 20.
+    Ans:
+	db.students.find({age: {$gt: 20}})
+
+Q9. Display students whose marks are greater than 75.
+    Ans:
+	db.students.find({marks: {$gt: 75}})
+
+Q10. Display students belonging to the Computer department.
+     Ans:
+	db.students.find({department: "Computer"})
+
+Q11. Display students who live in Pune.
+     Ans:
+	db.students.find({city: "Pune"})
+
+Q12. Display only the name and marks fields of all students.
+     Ans: 
+	db.students.find({}, {name: 1, marks: 1, _id: 0})
+
+Q13. Display students whose gender is Female.
+     Ans: 
+	db.students.find({gender: "Female"})
+
+Q14. Display students whose fees are less than 50000.
+     Ans:
+	db.students.find({fees: {$lt: 50000}})
+
+Q15. Display students whose isActive field is true.
+     Ans:
+	db.students.find({isActive: true})
+
+Q16. Display students whose marks are between 60 and 90.
+     Ans:
+	db.students.find({marks: {$gte: 60, $lte: 90}})
+
+Q17. Display students belonging to either Computer or IT department.
+      Ans:
+	db.students.find({
+    	  department: {$in: ["Computer", "IT"]}
+	})
+
+Q18. Display students whose age is not equal to 20.
+     Ans:
+	db.students.find({age: {$ne: 20}})
+
+Q19. Sort students by marks in ascending order.
+      Ans:
+	db.students.find().sort({marks: 1})
+
+Q20. Sort students by marks in descending order.
+      Ans: 
+	db.students.find().sort({marks: -1})
+
+Q21. Update the marks of a student named Rahul to 85.
+    Ans:
+	db.students.update_one(
+	  {name: "Rahul"},
+          {$set: {marks: 85}}
+	)
+
+Q22. Increase the fees of a student named Amit by 5000.
+      Ans:
+	db.students.update_one(
+    	  {name: "Amit"},
+  	  {$inc: {fees: 5000}}
+	)
+
+Q23. Add a new field named email to a student document.
+      Ans: 
+         db.students.update_one(
+    	 {name: "Rahul"},
+   	 {$set: {email: "rahul@gmail.com"}}
+	)
+
+Q24. Delete one student whose name is Rohit.
+      Ans: db.students.delete_one({name: "Rohit"})
+
+Q25. Delete all student records whose marks are less than 35.
+      Ans: db.students.delete_Many({marks: {$lt: 35}})
+
